@@ -12,21 +12,21 @@ LiteLLM の 4000 番は外に開いていない。Apache が `/litellm/v1/` だ�
 
 ## ファイル
 
-| | |
-|---|---|
-| `opencode.jsonc` | OpenCode の設定 (接続先とモデル一覧)。**鍵は書かない** (全員共通) |
-| `codex.toml` | Codex CLI の `config.toml` (接続先と既定のモデル)。**鍵は書かない** (全員共通) |
-| `agent_setup` | 名簿のアカウントの鍵を発行し、各エージェントの鍵と設定を置く (サーバ用) |
-| `agent_setup.env.example` | `agent_setup` の設定 (鍵を発行するときだけ要る) |
-| `install` | OpenCode を自分で設定する人 (ラップトップなど) 用。symlink を張る |
+|                           |                                                                                |
+|---------------------------|--------------------------------------------------------------------------------|
+| `opencode.jsonc`          | OpenCode の設定 (接続先とモデル一覧)。**鍵は書かない** (全員共通)              |
+| `codex.toml`              | Codex CLI の `config.toml` (接続先と既定のモデル)。**鍵は書かない** (全員共通) |
+| `agent_setup`             | 名簿のアカウントの鍵を発行し、各エージェントの鍵と設定を置く (サーバ用)        |
+| `agent_setup.env.example` | `agent_setup` の設定 (鍵を発行するときだけ要る)                                |
+| `install`                 | OpenCode を自分で設定する人 (ラップトップなど) 用。symlink を張る              |
 
 ## 鍵と設定の関係
 
 どちらのエージェントも、接続先は設定ファイルに、鍵は資格情報のファイルに置く。
 
-| | 設定 (共通) | 鍵 |
-|---|---|---|
-| OpenCode | `~/.config/opencode/opencode.jsonc` の `"provider": { "litellm": ... }` | `~/.local/share/opencode/auth.json` の `"litellm"` の行 (ID が名前で対応。ほかのプロバイダの行と同居) |
+|           | 設定 (共通)                                                                          | 鍵                                                                                                           |
+|-----------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| OpenCode  | `~/.config/opencode/opencode.jsonc` の `"provider": { "litellm": ... }`              | `~/.local/share/opencode/auth.json` の `"litellm"` の行 (ID が名前で対応。ほかのプロバイダの行と同居)        |
 | Codex CLI | `~/.codex/config.toml` (`model_provider = "litellm"`, `requires_openai_auth = true`) | `~/.codex/auth.json` (`{"auth_mode": "apikey", "OPENAI_API_KEY": ...}`。**ログイン情報 1 つだけのファイル**) |
 
 - OpenCode は `options.apiKey` を書くとそちらが優先される (auth.json は見ない)。ここでは書かない
@@ -41,13 +41,13 @@ LMS で行う (`agent_setup` が鍵を埋めた名簿を出力する)。LiteLLM 
 
 名簿 (`user`, `litellm_user`, `litellm_key`, `litellm_team`, `class`) の選んだ行について、
 
-| 段階 | |
-|---|---|
-| `key` | `litellm_key` 列の鍵を使う。空なら `litellm_user` を持ち主 (LiteLLM の `user_id`) として発行する (`key_alias` = user)。**両方とも空の行は何もしない** |
-| `oc_auth` | `{prefix}/share/opencode/auth.json` の `"litellm"` の行をその鍵にする (ほかの行は残す) |
-| `oc_config` | `{config}/opencode/opencode.jsonc` に `--opencode-config` をコピー (または symlink) |
-| `codex_auth` | `{codex_home}/auth.json` を作る |
-| `codex_config` | `{codex_home}/config.toml` に `--codex-config` をコピー (常にコピー。Codex 自身が書き込むため) |
+| 段階           |                                                                                                                                                       |
+|----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `key`          | `litellm_key` 列の鍵を使う。空なら `litellm_user` を持ち主 (LiteLLM の `user_id`) として発行する (`key_alias` = user)。**両方とも空の行は何もしない** |
+| `oc_auth`      | `{prefix}/share/opencode/auth.json` の `"litellm"` の行をその鍵にする (ほかの行は残す)                                                                |
+| `oc_config`    | `{config}/opencode/opencode.jsonc` に `--opencode-config` をコピー (または symlink)                                                                   |
+| `codex_auth`   | `{codex_home}/auth.json` を作る                                                                                                                       |
+| `codex_config` | `{codex_home}/config.toml` に `--codex-config` をコピー (常にコピー。Codex 自身が書き込むため)                                                        |
 
 `litellm_user` は enroll と同じく `@g.ecc.u-tokyo.ac.jp` (`agent_setup.env` の `GOOGLE_DOMAIN`) でなければ、鍵を発行せずに飛ばしてレポートに出す。`litellm_key` が既に書かれている行は、その鍵をそのまま使い、警告だけ出す。
 
